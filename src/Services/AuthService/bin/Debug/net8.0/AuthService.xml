@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AuthService</name>
+    </assembly>
+    <members>
+        <member name="T:AuthService.Infrastructure.Persistence.Migrations.setupauth">
+            <inheritdoc />
+        </member>
+        <member name="M:AuthService.Infrastructure.Persistence.Migrations.setupauth.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:AuthService.Infrastructure.Persistence.Migrations.setupauth.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:AuthService.Infrastructure.Persistence.Migrations.setupauth.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:AuthService.Infrastructure.Persistence.Migrations.updateAuth">
+            <inheritdoc />
+        </member>
+        <member name="M:AuthService.Infrastructure.Persistence.Migrations.updateAuth.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:AuthService.Infrastructure.Persistence.Migrations.updateAuth.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:AuthService.Infrastructure.Persistence.Migrations.updateAuth.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

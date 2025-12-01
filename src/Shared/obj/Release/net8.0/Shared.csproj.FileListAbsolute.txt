@@ -1,0 +1,12 @@
+/Users/macbook/Projects/TenantPay/src/Shared/bin/Release/net8.0/Shared.deps.json
+/Users/macbook/Projects/TenantPay/src/Shared/bin/Release/net8.0/Shared.dll
+/Users/macbook/Projects/TenantPay/src/Shared/bin/Release/net8.0/Shared.pdb
+/Users/macbook/Projects/TenantPay/src/Shared/obj/Release/net8.0/Shared.csproj.AssemblyReference.cache
+/Users/macbook/Projects/TenantPay/src/Shared/obj/Release/net8.0/Shared.GeneratedMSBuildEditorConfig.editorconfig
+/Users/macbook/Projects/TenantPay/src/Shared/obj/Release/net8.0/Shared.AssemblyInfoInputs.cache
+/Users/macbook/Projects/TenantPay/src/Shared/obj/Release/net8.0/Shared.AssemblyInfo.cs
+/Users/macbook/Projects/TenantPay/src/Shared/obj/Release/net8.0/Shared.csproj.CoreCompileInputs.cache
+/Users/macbook/Projects/TenantPay/src/Shared/obj/Release/net8.0/Shared.dll
+/Users/macbook/Projects/TenantPay/src/Shared/obj/Release/net8.0/refint/Shared.dll
+/Users/macbook/Projects/TenantPay/src/Shared/obj/Release/net8.0/Shared.pdb
+/Users/macbook/Projects/TenantPay/src/Shared/obj/Release/net8.0/ref/Shared.dll

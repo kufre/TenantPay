@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AccountService</name>
+    </assembly>
+    <members>
+        <member name="T:AccountService.Infrastructure.Persistence.Migrations.inited">
+            <inheritdoc />
+        </member>
+        <member name="M:AccountService.Infrastructure.Persistence.Migrations.inited.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:AccountService.Infrastructure.Persistence.Migrations.inited.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:AccountService.Infrastructure.Persistence.Migrations.inited.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

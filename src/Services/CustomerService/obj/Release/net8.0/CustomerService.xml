@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CustomerService</name>
+    </assembly>
+    <members>
+        <member name="T:CustomerService.Infrastructure.Persistence.Migrations.inited">
+            <inheritdoc />
+        </member>
+        <member name="M:CustomerService.Infrastructure.Persistence.Migrations.inited.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:CustomerService.Infrastructure.Persistence.Migrations.inited.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:CustomerService.Infrastructure.Persistence.Migrations.inited.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:CustomerService.Infrastructure.Persistence.Migrations.updateSchema">
+            <inheritdoc />
+        </member>
+        <member name="M:CustomerService.Infrastructure.Persistence.Migrations.updateSchema.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:CustomerService.Infrastructure.Persistence.Migrations.updateSchema.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:CustomerService.Infrastructure.Persistence.Migrations.updateSchema.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:CustomerService.Infratrusture.Persistence.Migrations.init">
+            <inheritdoc />
+        </member>
+        <member name="M:CustomerService.Infratrusture.Persistence.Migrations.init.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:CustomerService.Infratrusture.Persistence.Migrations.init.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:CustomerService.Infratrusture.Persistence.Migrations.init.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,186 @@
+version: "3.9"
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RabbitMQ__HostName: ${RabbitMQ__HostName}
+      RabbitMQ__Port: ${RabbitMQ__Port}
+      RabbitMQ__UserName: ${RabbitMQ__UserName}
+      RabbitMQ__Password: ${RabbitMQ__Password}
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+
+  accountdb:
+    image: postgres:14
+    container_name: accountdb
+    restart: always
+    environment:
+      POSTGRES_USER: ${ACCOUNT_DB_USER}
+      POSTGRES_PASSWORD: ${ACCOUNT_DB_PASS}
+      POSTGRES_DB: ${ACCOUNT_DB_NAME}
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready -U ${ACCOUNT_DB_USER} -d ${ACCOUNT_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  authdb:
+    image: postgres:14
+    container_name: authdb
+    restart: always
+    environment:
+      POSTGRES_USER: ${AUTH_DB_USER}
+      POSTGRES_PASSWORD: ${AUTH_DB_PASS}
+      POSTGRES_DB: ${AUTH_DB_NAME}
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${AUTH_DB_USER} -d ${AUTH_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  customerdb:
+    image: postgres:14
+    container_name: customerdb
+    restart: always
+    environment:
+      POSTGRES_USER: ${CUSTOMER_DB_USER}
+      POSTGRES_PASSWORD: ${CUSTOMER_DB_PASS}
+      POSTGRES_DB: ${CUSTOMER_DB_NAME}
+    ports:
+      - "5435:5432"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${CUSTOMER_DB_USER} -d ${CUSTOMER_DB_NAME}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  transactiondb:
+    image: postgres:14
+    container_name: transactiondb
+    restart: always
+    environment:
+      POSTGRES_USER: ${TRANSACTION_DB_USER}
+      POSTGRES_PASSWORD: ${TRANSACTION_DB_PASS}
+      POSTGRES_DB: ${TRANSACTION_DB_NAME}
+    ports:
+      - "5436:5432"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${TRANSACTION_DB_USER} -d ${TRANSACTION_DB_NAME}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  accountservice:
+    build:
+      context: ../
+      dockerfile: src/Services/AccountService/Dockerfile
+    container_name: accountservice
+    depends_on:
+      accountdb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=accountdb;Port=5432;Database=${ACCOUNT_DB_NAME};Username=${ACCOUNT_DB_USER};Password=${ACCOUNT_DB_PASS}"
+      RabbitMQ__HostName: ${RabbitMQ__HostName}
+      RabbitMQ__Port: ${RabbitMQ__Port}
+      RabbitMQ__UserName: ${RabbitMQ__UserName}
+      RabbitMQ__Password: ${RabbitMQ__Password}
+    ports:
+      - "5222:80"
+
+  authservice:
+    build:
+      context: ../
+      dockerfile: src/Services/AuthService/Dockerfile
+    container_name: authservice
+    depends_on:
+      authdb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=authdb;Port=5432;Database=${AUTH_DB_NAME};Username=${AUTH_DB_USER};Password=${AUTH_DB_PASS}"
+      RabbitMQ__HostName: ${RabbitMQ__HostName}
+      RabbitMQ__Port: ${RabbitMQ__Port}
+      RabbitMQ__UserName: ${RabbitMQ__UserName}
+      RabbitMQ__Password: ${RabbitMQ__Password}
+    ports:
+      - "5269:80"
+
+  customerservice:
+    build:
+      context: ../
+      dockerfile: src/Services/CustomerService/Dockerfile
+    container_name: customerservice
+    depends_on:
+      customerdb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=customerdb;Port=5432;Database=${CUSTOMER_DB_NAME};Username=${CUSTOMER_DB_USER};Password=${CUSTOMER_DB_PASS}"
+      RabbitMQ__HostName: ${RabbitMQ__HostName}
+      RabbitMQ__Port: ${RabbitMQ__Port}
+      RabbitMQ__UserName: ${RabbitMQ__UserName}
+      RabbitMQ__Password: ${RabbitMQ__Password}
+    ports:
+      - "5098:80"
+
+  transactionservice:
+    build:
+      context: ../
+      dockerfile: src/Services/TransactionService/Dockerfile
+    container_name: transactionservice
+    depends_on:
+      transactiondb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=transactiondb;Port=5432;Database=${TRANSACTION_DB_NAME};Username=${TRANSACTION_DB_USER};Password=${TRANSACTION_DB_PASS}"
+      RabbitMQ__HostName: ${RabbitMQ__HostName}
+      RabbitMQ__Port: ${RabbitMQ__Port}
+      RabbitMQ__UserName: ${RabbitMQ__UserName}
+      RabbitMQ__Password: ${RabbitMQ__Password}
+    ports:
+      - "5008:80"
+
+  apigateway:
+    build:
+      context: ../
+      dockerfile: src/ApiGateway/Dockerfile
+    container_name: apigateway
+    depends_on:
+      accountservice:
+        condition: service_started
+      authservice:
+        condition: service_started
+      customerservice:
+        condition: service_started
+      transactionservice:
+        condition: service_started
+    ports:
+      - "9000:8080"
